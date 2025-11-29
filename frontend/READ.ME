@@ -1,0 +1,178 @@
+# Mini Social Media App
+
+A full-stack social media application with user profiles, posts, comments, likes, and follow system.
+
+## Features
+
+✅ User authentication (login)  
+✅ Create and view posts  
+✅ Like/unlike posts  
+✅ Comment on posts  
+✅ Follow/unfollow users  
+✅ User profiles with statistics  
+✅ Explore page to discover users  
+✅ Responsive design  
+
+## Tech Stack
+
+**Frontend:**
+- HTML5
+- CSS3
+- Vanilla JavaScript
+
+**Backend:**
+- Node.js
+- Express.js
+- CORS middleware
+
+**Database:**
+- In-memory storage (can be replaced with MySQL/PostgreSQL/MongoDB)
+
+## Project Structure
+
+```
+social-media-app/
+├── backend/
+│   ├── server.js
+│   └── package.json
+├── frontend/
+│   ├── index.html
+│   ├── styles.css
+│   └── app.js
+└── database/
+    └── schema.sql
+```
+
+## Setup Instructions
+
+### 1. Backend Setup
+
+```bash
+# Navigate to backend directory
+cd backend
+
+# Install dependencies
+npm install
+
+# Start the server
+npm start
+
+# Or use nodemon for development
+npm run dev
+```
+
+The server will run on `http://localhost:3001`
+
+### 2. Frontend Setup
+
+```bash
+# Navigate to frontend directory
+cd frontend
+
+# Open index.html in your browser
+# Or use a simple HTTP server:
+
+# Using Python 3
+python -m http.server 8000
+
+# Using Node.js http-server
+npx http-server -p 8000
+```
+
+Open `http://localhost:8000` in your browser
+
+### 3. Database Setup (Optional)
+
+If you want to use a real database instead of in-memory storage:
+
+**For MySQL:**
+```bash
+# Install MySQL and create database
+mysql -u root -p < database/schema.sql
+
+# Install mysql2 package
+npm install mysql2
+
+# Update server.js to use MySQL connection
+```
+
+**For MongoDB:**
+```bash
+# Install MongoDB and mongoose
+npm install mongoose
+
+# Create schemas and connect to MongoDB
+```
+
+## Default Login Credentials
+
+- **Username:** alice  
+- **Password:** password123
+
+Other users: bob, carol (same password)
+
+## API Endpoints
+
+### Authentication
+- `POST /api/auth/login` - Login user
+- `POST /api/auth/register` - Register new user
+
+### Users
+- `GET /api/users` - Get all users
+- `GET /api/users/:id` - Get user by ID
+- `PUT /api/users/:id` - Update user profile
+
+### Posts
+- `GET /api/posts` - Get all posts
+- `GET /api/posts/user/:userId` - Get posts by user
+- `POST /api/posts` - Create new post
+- `DELETE /api/posts/:id` - Delete post
+
+### Likes
+- `POST /api/posts/:id/like` - Like a post
+- `POST /api/posts/:id/unlike` - Unlike a post
+
+### Comments
+- `GET /api/posts/:postId/comments` - Get comments for a post
+- `POST /api/comments` - Create new comment
+- `DELETE /api/comments/:id` - Delete comment
+
+### Follows
+- `GET /api/follows/followers/:userId` - Get user's followers
+- `GET /api/follows/following/:userId` - Get users being followed
+- `POST /api/follows` - Follow a user
+- `DELETE /api/follows` - Unfollow a user
+
+## Usage
+
+1. **Login** - Use the provided credentials to login
+2. **Create Posts** - Share your thoughts on the feed
+3. **Interact** - Like and comment on posts
+4. **Explore** - Discover and follow new users
+5. **Profile** - View your profile and posts
+
+## Future Enhancements
+
+- [ ] Image upload for posts
+- [ ] Direct messaging
+- [ ] Notifications
+- [ ] Search functionality
+- [ ] Hashtags
+- [ ] User mentions
+- [ ] Post editing and deletion
+- [ ] Password hashing (bcrypt)
+- [ ] JWT authentication
+- [ ] Profile picture uploads
+- [ ] Real-time updates (WebSockets)
+
+## Notes
+
+- The current implementation uses in-memory storage which resets on server restart
+- For production, implement proper authentication with JWT and password hashing
+- Add input validation and sanitization
+- Implement rate limiting and security measures
+- Use environment variables for configuration
+
+## License
+
+MIT License

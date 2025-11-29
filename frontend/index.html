@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialHub - Mini Social Media</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <h1>SocialHub</h1>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+                <p class="hint">Hint: Username: alice, Password: password123</p>
+            </form>
+            <div id="loginError" class="error-message"></div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">SocialHub</h1>
+                <div class="user-info">
+                    <span class="avatar" id="headerAvatar">👤</span>
+                    <span id="headerUsername"></span>
+                    <button id="logoutBtn" class="btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <button class="nav-btn active" data-view="feed">
+                    <span>🏠</span> Feed
+                </button>
+                <button class="nav-btn" data-view="profile">
+                    <span>👤</span> Profile
+                </button>
+                <button class="nav-btn" data-view="explore">
+                    <span>👥</span> Explore
+                </button>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Feed View -->
+                <div id="feedView" class="view active">
+                    <div class="create-post">
+                        <textarea id="newPostContent" placeholder="What's on your mind?" rows="3"></textarea>
+                        <button id="createPostBtn" class="btn-primary">Post</button>
+                    </div>
+                    <div id="feedPosts"></div>
+                </div>
+
+                <!-- Profile View -->
+                <div id="profileView" class="view">
+                    <div class="profile-header">
+                        <div class="profile-info">
+                            <span class="profile-avatar" id="profileAvatar">👤</span>
+                            <div>
+                                <h2 id="profileName"></h2>
+                                <p id="profileUsername"></p>
+                            </div>
+                        </div>
+                        <button id="followBtn" class="btn-primary" style="display: none;"></button>
+                    </div>
+                    <p id="profileBio" class="profile-bio"></p>
+                    <div class="profile-stats">
+                        <div><strong id="postsCount">0</strong> Posts</div>
+                        <div><strong id="followersCount">0</strong> Followers</div>
+                        <div><strong id="followingCount">0</strong> Following</div>
+                    </div>
+                    <div id="profilePosts"></div>
+                </div>
+
+                <!-- Explore View -->
+                <div id="exploreView" class="view">
+                    <h2>Discover Users</h2>
+                    <div id="usersList"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
